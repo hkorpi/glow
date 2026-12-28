@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 set -eu
 
-docker_opts=( --rm --init --cap-drop ALL --security-opt "no-new-privileges=true" --user glow:glow --network=none )
+docker_opts=( --rm --init --cap-drop ALL --security-opt "no-new-privileges=true" --user "$(id -u):$(id -g)" --env HOME=/tmp --network=none )
 
 if [ -t 0 ] && [ -t 1 ]; then
   docker_opts+=( -it )
 fi
 
 docker run "${docker_opts[@]}" \
-    --mount "type=bind,source=$PWD,target=/workspace" \
+    --mount "type=bind,source=$PWD,target=/workspace,readonly" \
     --workdir /workspace \
     glow:latest "$@"
