@@ -1,7 +1,12 @@
 #!/usr/bin/env bash
 set -eu
 
-docker_opts=( --rm --init --cap-drop ALL --security-opt "no-new-privileges=true" --user "$(id -u):$(id -g)" --env HOME=/tmp --network=none )
+docker_opts=( --rm --init --cap-drop ALL --security-opt "no-new-privileges=true" \
+  --user "$(id -u):$(id -g)" \
+  --env HOME=/tmp \
+  --read-only \
+  --tmpfs /tmp:rw,noexec,nosuid,nodev,size=16m,mode=1777 \
+  --network=none )
 
 if [ -t 0 ] && [ -t 1 ]; then
   docker_opts+=( -it )
